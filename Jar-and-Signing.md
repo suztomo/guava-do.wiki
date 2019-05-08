@@ -242,6 +242,8 @@ https://central.sonatype.org/pages/apache-maven.html
           </configuration>
         </plugin>
 ```
+OSSRH: open source software repository hosting
+
 
 This plugin also can release the repository (with deployed artifacts in staging area):
 
