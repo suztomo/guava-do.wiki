@@ -169,6 +169,19 @@ https://central.sonatype.org/pages/apache-maven.html
         </plugin>
 ```
 
+This plugin also can release the repository (with deployed artifacts in staging area):
+
+```
+mvn nexus-staging:release -B \
+  -P release \
+  --settings ${MAVEN_SETTINGS_FILE} \
+  -DstagingRepositoryId=${STAGING_REPOSITORY_ID}
+```
+https://github.com/googleapis/google-cloud-java/blob/master/.kokoro/release/promote.sh
+
+[Doc](https://central.sonatype.org/pages/apache-maven.html#manually-releasing-the-deployment-to-the-central-repository)
+
+
 
 # Glossary
 
