@@ -181,7 +181,7 @@ gpg: Can't check signature: No public key
 
 This machine is missing the public key from Google API team. Let's import it. A public key is identified by the ID shown above. In this case it's 47504B76CF89C15C0512D9AFE16AB52D79FD224F.
 
-There are distributed public key infrastructure called "SKS" in the world. https://sks-keyservers.net/ is one instance of such infrastructure.
+There are distributed public key infrastructure called [SKS key server](https://bitbucket.org/skskeyserver/sks-keyserver/wiki/Home) in the world. https://sks-keyservers.net/ is one instance of such infrastructure.
 
 ```
 suztomo@suxtomo24:~/gpg-learning/hellogpg$ gpg --keyserver hkp://pool.sks-keyservers.net --recv-keys 47504B76CF89C15C0512D9AFE16AB52D79FD224F
