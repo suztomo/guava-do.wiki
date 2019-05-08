@@ -179,7 +179,7 @@ mvn nexus-staging:release -B \
 ```
 https://github.com/googleapis/google-cloud-java/blob/master/.kokoro/release/promote.sh
 
-[Doc](https://central.sonatype.org/pages/apache-maven.html#manually-releasing-the-deployment-to-the-central-repository)
+[Apache Maven: Manually Releasing the Deployment to the Central Repository](https://central.sonatype.org/pages/apache-maven.html#manually-releasing-the-deployment-to-the-central-repository)
 
 
 
