@@ -17,7 +17,10 @@ mvn clean deploy -B \
 ```
 From [google-cloud-java's release script](https://github.com/googleapis/google-cloud-java/blob/master/.kokoro/release/stage.sh)
 
-maven-gpg-plugin has goal sign
+- gpg.homedir: The directory from which gpg will load keyrings
+- gpg.passphrase: The passphrase to use when signing.
+
+maven-gpg-plugin has goal 'sign':
 ```
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
@@ -41,4 +44,8 @@ maven-gpg-plugin has goal sign
           </plugin>
 ```
 From https://github.com/googleapis/google-cloud-java/blob/master/google-cloud-clients/pom.xml
+
+# Glossary
+
+## keyring
 
