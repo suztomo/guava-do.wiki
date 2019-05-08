@@ -108,4 +108,5 @@ sub   rsa3072 2019-05-08 [E] [expires: 2021-05-07]
 # Glossary
 
 ## keyring
+A set of keys
 
