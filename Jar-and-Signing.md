@@ -6,7 +6,7 @@
 # GPG key and Maven
 GNU Privacy Guard (GnuPG, or GPG) is a cryptographic software suite implementing specification of OpenPGP. 
 
-Maven-gpg-plugin signs project artifact, the POM, and attached artifacts with GnuPG. This is usually associated with 'verify' phase.
+Maven-gpg-plugin has goal ['sign'](https://maven.apache.org/plugins/maven-gpg-plugin/sign-mojo.html), where it signs project artifact, the POM, and attached artifacts with GnuPG. This is usually associated with 'verify' phase.
 
 ```
 mvn clean deploy -B \
@@ -22,7 +22,6 @@ From [google-cloud-java's release script](https://github.com/googleapis/google-c
 - gpg.homedir: The directory from which gpg will load keyrings
 - gpg.passphrase: The passphrase to use when signing.
 
-maven-gpg-plugin has goal 'sign':
 ```
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
