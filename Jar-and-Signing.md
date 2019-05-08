@@ -46,6 +46,8 @@ From [google-cloud-java's release script](https://github.com/googleapis/google-c
 ```
 From https://github.com/googleapis/google-cloud-java/blob/master/google-cloud-clients/pom.xml
 
+- `--pinentry-mode loopback`: this is required to specify passphrase
+
 # GPG command
 
 Following https://github.com/sevntu-checkstyle/dsm-maven-plugin/wiki/How-to-config-GPG-and-sign-artifact-with-it
