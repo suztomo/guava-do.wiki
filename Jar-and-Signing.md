@@ -106,6 +106,44 @@ sub   rsa3072 2019-05-08 [E] [expires: 2021-05-07]
 ```
 
 
+# Example with a Simple Maven Project
+
+```
+~/gpg-learning/hellogpg$ mvn clean verify -Dgpg.passphrase=wrong -Dgpg.homedir=$HOME/.gnupg
+...
+[INFO] --- maven-gpg-plugin:1.6:sign (sign-artifacts) @ hello-gpg ---
+gpg: signing failed: Bad passphrase
+gpg: signing failed: Bad passphrase
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+```
+
+With correct passphrase, the build works. However the resulting jar does not pass jarsigner.
+
+```
+$ jarsigner -verify -verbose /usr/local/google/home/suztomo/gpg-learning/hellogpg/target/hello-gpg-1.0-SNAPSHOT.jar
+
+         108 Wed May 08 10:59:22 EDT 2019 META-INF/MANIFEST.MF
+           0 Wed May 08 10:59:22 EDT 2019 META-INF/
+           0 Wed May 08 10:59:20 EDT 2019 suztomo/
+           0 Wed May 08 10:59:22 EDT 2019 META-INF/maven/
+           0 Wed May 08 10:59:22 EDT 2019 META-INF/maven/suztomo/
+           0 Wed May 08 10:59:22 EDT 2019 META-INF/maven/suztomo/hello-gpg/
+         530 Wed May 08 10:59:20 EDT 2019 suztomo/App.class
+        3268 Wed May 08 10:55:52 EDT 2019 META-INF/maven/suztomo/hello-gpg/pom.xml
+          89 Wed May 08 10:59:22 EDT 2019 META-INF/maven/suztomo/hello-gpg/pom.properties
+
+  s = signature was verified 
+  m = entry is listed in manifest
+  k = at least one certificate was found in keystore
+  i = at least one certificate was found in identity scope
+
+jar is unsigned.
+
+```
+
+
+
 
 # Glossary
 
