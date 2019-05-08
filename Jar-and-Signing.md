@@ -217,9 +217,10 @@ gpg: Good signature from "Google Inc. (Linux Packages Signing Authority) <linux-
 ```
 
 So the keys are different
-- google-java-client: `Google Api Client Libraries (Releases) <google-api-client-libraries@google.com>`
-- jib-core: `Google Inc. (Linux Packages Signing Authority) <linux-packages-keymaster@google.com>`
-- guava: `Colin Decker <cgdecker@google.com>`
+- google-java-client: `Google Api Client Libraries (Releases) <google-api-client-li(omit)google.com>`
+- jib-core: `Google Inc. (Linux Packages Signing Authority) <linux-packages-keym(omit)google.com>`
+- guava: `Colin Decker <cg(omit)google.com>`
+- grpc: grpc-java-team-sonatype <grpc-java-team-son(omit)google.com>
 
 # nexus-staging-maven-plugin
 
