@@ -194,8 +194,32 @@ gpg: Good signature from "Google Api Client Libraries (Releases) <google-api-cli
 gpg: WARNING: This key is not certified with a trusted signature!
 gpg:          There is no indication that the signature belongs to the owner.
 Primary key fingerprint: 4750 4B76 CF89 C15C 0512  D9AF E16A B52D 79FD 224F
+```
+
+Jib-core:
 
 ```
+$ gpg --verify ~/Downloads/jib-core-0.9.2.jar.asc 
+gpg: assuming signed data in '/usr/local/google/home/suztomo/Downloads/jib-core-0.9.2.jar'
+gpg: Signature made Tue 07 May 2019 12:57:38 PM EDT
+gpg:                using RSA key 6494C6D6997C215E
+gpg: Can't check signature: No public key
+$ gpg --keyserver hkp://pool.sks-keyservers.net --recv-keys 6494C6D6997C215E
+...
+gpg: Total number processed: 1
+gpg:               imported: 1
+$ gpg --verify ~/Downloads/jib-core-0.9.2.jar.asc 
+gpg: assuming signed data in '/usr/local/google/home/suztomo/Downloads/jib-core-0.9.2.jar'
+gpg: Signature made Tue 07 May 2019 12:57:38 PM EDT
+gpg:                using RSA key 6494C6D6997C215E
+gpg: Good signature from "Google Inc. (Linux Packages Signing Authority) <linux-packages-keymaster@google.com>" [unknown]
+...
+```
+
+So the keys are different
+- google-java-client: `Google Api Client Libraries (Releases) <google-api-client-libraries@google.com>`
+- jib-core: `Google Inc. (Linux Packages Signing Authority) <linux-packages-keymaster@google.com>`
+- guava: `Colin Decker <cgdecker@google.com>`
 
 # nexus-staging-maven-plugin
 
