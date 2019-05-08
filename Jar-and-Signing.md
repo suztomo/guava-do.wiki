@@ -143,9 +143,7 @@ gpg:                using RSA key 6CF73670C20EB30DA10F97B851B40559CA6D7EC0
 gpg: Good signature from "Tomo Suzuki <suztomo@google.com>" [ultimate]
 ```
 
-However the resulting jar does not pass jarsigner.
-
-
+However the resulting jar does not pass jarsigner. Because the concept of singing is different between gpg and jarsigner.
 
 ```
 $ jarsigner -verify -verbose /usr/local/google/home/suztomo/gpg-learning/hellogpg/target/hello-gpg-1.0-SNAPSHOT.jar
@@ -169,6 +167,35 @@ jar is unsigned.
 
 ```
 
+## Verify artifacts by others
+
+For example, `google-api-client-appengine-1.28.0-javadoc.jar.asc` and `google-api-client-appengine-1.28.0-javadoc.jar` are downloaded from [Maven Central](https://repo1.maven.org/maven2/com/google/api-client/google-api-client-appengine/1.28.0/). 
+
+```
+$ gpg --verify ~/Downloads/google-api-client-appengine-1.28.0-javadoc.jar.asc 
+gpg: assuming signed data in '/usr/local/google/home/suztomo/Downloads/google-api-client-appengine-1.28.0-javadoc.jar'
+gpg: Signature made Mon 14 Jan 2019 05:40:49 PM EST
+gpg:                using RSA key 47504B76CF89C15C0512D9AFE16AB52D79FD224F
+gpg: Can't check signature: No public key
+```
+
+This machine is missing the public key from Google API team. Let's import it.
+
+```
+suztomo@suxtomo24:~/gpg-learning/hellogpg$ gpg --keyserver hkp://pool.sks-keyservers.net --recv-keys 47504B76CF89C15C0512D9AFE16AB52D79FD224F
+gpg: key E16AB52D79FD224F: public key "Google Api Client Libraries (Releases) <google-api-client-libraries@google.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+suztomo@suxtomo24:~/gpg-learning/hellogpg$ gpg --verify ~/Downloads/google-api-client-appengine-1.28.0-javadoc.jar.asc 
+gpg: assuming signed data in '/usr/local/google/home/suztomo/Downloads/google-api-client-appengine-1.28.0-javadoc.jar'
+gpg: Signature made Mon 14 Jan 2019 05:40:49 PM EST
+gpg:                using RSA key 47504B76CF89C15C0512D9AFE16AB52D79FD224F
+gpg: Good signature from "Google Api Client Libraries (Releases) <google-api-client-libraries@google.com>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 4750 4B76 CF89 C15C 0512  D9AF E16A B52D 79FD 224F
+
+```
 
 # nexus-staging-maven-plugin
 
