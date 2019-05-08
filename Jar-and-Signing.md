@@ -125,7 +125,27 @@ gpg: signing failed: Bad passphrase
 [INFO] BUILD FAILURE
 ```
 
-With correct passphrase, the build works. However the resulting jar does not pass jarsigner.
+With correct passphrase, the build works. It generates 'asc' files
+
+```
+$ find . -name '*.asc'
+./target/hello-gpg-1.0-SNAPSHOT.pom.asc
+./target/hello-gpg-1.0-SNAPSHOT.jar.asc
+```
+
+gpg command can verify the asc file
+
+```
+$ gpg --verify ./target/hello-gpg-1.0-SNAPSHOT.jar.asc
+gpg: assuming signed data in './target/hello-gpg-1.0-SNAPSHOT.jar'
+gpg: Signature made Wed 08 May 2019 11:20:45 AM EDT
+gpg:                using RSA key 6CF73670C20EB30DA10F97B851B40559CA6D7EC0
+gpg: Good signature from "Tomo Suzuki <suztomo@google.com>" [ultimate]
+```
+
+However the resulting jar does not pass jarsigner.
+
+
 
 ```
 $ jarsigner -verify -verbose /usr/local/google/home/suztomo/gpg-learning/hellogpg/target/hello-gpg-1.0-SNAPSHOT.jar
