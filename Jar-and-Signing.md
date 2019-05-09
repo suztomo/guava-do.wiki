@@ -234,12 +234,40 @@ $ gpg --edit-key E16AB52D79FD224F
 ```
 
 
-
 # PGP Web of Trust
 
+A public key can be signed by another private key. The fact can be published and appended to the public key. For example, Google's Linux Packages Signing Authority's key has been signed by many folks.
 
+```
+$ gpg --list-sigs EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+pub   rsa4096 2016-04-12 [SC]
+      EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+uid           [ unknown] Google Inc. (Linux Packages Signing Authority) <linux-packages-keym(omit)google.com>
+sig          A040830F7FAC5991 2016-04-13  Google, Inc. Linux Package Signing Key <linux-packages-keymas(omit)google.com>
+sig          31472C3B31B7E803 2016-04-13  Google Security Operations <seco(omit)google.com>
+sig          E906D26F110B7239 2016-09-02  Reto Hasler <reto.ha(omit)dectris.com>
+sig          C972EFFDB7B66A8A 2018-04-21  Slim Shady (matt) <mkkongdongha(omit)gmail.com>
+sig          58252AE193028672 2017-01-09  [User ID not found]
+sig          F5736820C20D93AE 2017-09-12  [User ID not found]
+sig          BA63000CD9D053CB 2018-04-25  [User ID not found]
+sig          7918AF2DD3745C02 2018-03-25  [User ID not found]
+sig          98E417DF78CD7AAA 2018-04-25  [User ID not found]
+sig          5884AD687967B697 2018-03-26  [User ID not found]
+sig          17100A7989CB13D2 2016-08-04  [User ID not found]
+sig          5FB1EB4AA4664187 2018-04-21  [User ID not found]
+sig          38772EE0FDCCABC5 2018-04-25  [User ID not found]
+sig          A74610D4E67A19F0 2018-04-25  [User ID not found]
+sig          2A621698D23D923A 2018-04-21  [User ID not found]
+sig          E37EDAF1EB4F60BB 2018-04-23  Ghetto D. Whipitgood (Candy, Cream, or Rock... I Can Serve You On The Block.) <kocaine.can(omit)il.com>
+sig          CCFD6106F3E8F3A1 2018-05-07  [User ID not found]
+sig 3        7721F63BD38B4796 2016-04-12  Google Inc. (Linux Packages Signing Authority) <linux-packages-keymast(omit)ogle.com>
+sub   rsa4096 2017-01-24 [S] [expires: 2020-01-24]
+sig          7721F63BD38B4796 2017-01-24  Google Inc. (Linux Packages Signing Authority) <linux-packages-keymas(omit)gle.com>
 
+```
 
+3 marginal trusts are one validity.
+https://www.linux.com/learn/pgp-web-trust-core-concepts-behind-trusted-communication
 
 # nexus-staging-maven-plugin
 
