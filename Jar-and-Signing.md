@@ -224,6 +224,23 @@ So the keys are different
 - guava: `Colin Decker <cg(omit)google.com>`
 - grpc: grpc-java-team-sonatype <grpc-java-team-son(omit)google.com>
 
+## gpg key can be identified long name or short name
+
+```
+# Long
+$ gpg --edit-key 47504B76CF89C15C0512D9AFE16AB52D79FD224F
+# Short (The last 16 characters of the long version)
+$ gpg --edit-key E16AB52D79FD224F
+```
+
+
+
+# PGP Web of Trust
+
+
+
+
+
 # nexus-staging-maven-plugin
 
 Nexus-staging-maven-plugin is recommended way to publish artifacts to staging are of Maven.
