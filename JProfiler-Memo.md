@@ -23,3 +23,8 @@ When dealing with OutOfMemoryError, configure this so that the information is re
 
 
 ![screenshot of jprofiler](https://screenshot.googleplex.com/8BCuZ8J6b8Q.png)
+
+
+# Analyze hprof file
+
+
